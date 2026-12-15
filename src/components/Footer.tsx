@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-14">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           <div>
-            <a href="#top" className="flex items-center gap-2.5" aria-label="Kronvet — sus">
+            <a href="#top" className="flex items-center gap-2.5" aria-label="Înapoi la începutul paginii Kronvet">
               <img src="/images/logo-mark.png" alt="" className="h-10 w-10 object-contain" />
               <span className="font-display text-[24px] font-bold tracking-tight">
                 <span className="text-cream">kron</span>

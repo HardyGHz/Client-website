@@ -21,7 +21,7 @@ export default function Schedule() {
             className="mt-5 inline-flex min-h-11 items-center gap-2 text-[14px] font-bold text-teal underline-offset-4 hover:underline"
           >
             <MapPin size={16} className="shrink-0" aria-hidden />
-            Str. Veterinarului, Chinteni — deschide în Google Maps
+            Str. Veterinarului, Chinteni (Google Maps)
           </a>
         </Reveal>
 

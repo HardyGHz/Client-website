@@ -16,3 +16,5 @@ A korábbi nyilvános címet külön Vercel-projektben állítottuk vissza. A `k
 ## 2026-12-15
 
 A rendelő javítási listája alapján frissült a szolgáltatások köre, a két kattintható telefonszám és a rendelési idő megfogalmazása. A pontos időpontot telefonon egyeztetik, ezért fix órarend és automatikus nyitvatartás-jelzés helyett a hosszabbított, rugalmas rendelési idő szerepel az oldalon.
+
+A román szöveget természetesebb mondatokra bontottuk, gondolatjelek nélkül. A kapcsolatfelvételi rész a demóűrlap mellett a telefonos időpontfoglalást jelöli meg.

@@ -47,11 +47,11 @@ export default function RescueGallery() {
         <Reveal>
           <p className="text-[13px] font-bold tracking-[0.28em] text-teal uppercase">Prieteni salvați</p>
           <h2 className="font-display mt-3 max-w-2xl text-[34px] leading-[1.1] font-bold text-ink md:text-[46px]">
-            Nu doar câini și pisici.
+            Animale sălbatice îngrijite la Kronvet
           </h2>
           <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-inksoft">
-            Iepuri de câmp, ciocănitori, vânturei, arici — când cineva găsește un animal sălbatic rănit lângă
-            Chinteni, de multe ori aici ajunge. Fotografiile sunt din cabinet, nu din arhivă de stock.
+            La cabinet ajung și animale sălbatice găsite rănite în apropiere de Chinteni. În fotografii sunt
+            câteva dintre animalele îngrijite aici, printre care iepuri de câmp, ciocănitori, vânturei și arici.
           </p>
         </Reveal>
 

@@ -21,7 +21,7 @@ export default function Contact() {
       setSending(true)
       const data = new FormData(e.currentTarget)
       data.append('access_key', WEB3FORMS_KEY)
-      data.append('subject', 'Programare nouă — site Kronvet')
+      data.append('subject', 'Cerere de programare online la Kronvet')
       try {
         await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data })
       } finally {
@@ -32,6 +32,7 @@ export default function Contact() {
   }
 
   const firstName = name.trim().split(' ')[0] || ''
+  const submitLabel = WEB3FORMS_KEY ? 'Trimite cererea de programare' : 'Testează formularul'
 
   return (
     <section id="contact" className="bg-cream scroll-mt-20">
@@ -41,7 +42,7 @@ export default function Contact() {
             Programează o vizită
           </h2>
           <p className="mt-4 max-w-md text-[16px] leading-relaxed text-inksoft">
-            Pentru urgențe, sună la numărul din paranteză.
+            Sună la cabinet pentru programări. Pentru urgențe, folosește numărul din paranteză.
           </p>
 
           <ul className="mt-9 flex flex-col gap-4 text-[15px] text-ink">
@@ -76,7 +77,9 @@ export default function Contact() {
                 Mulțumim{firstName ? `, ${firstName}` : ''}!
               </p>
               <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-inksoft">
-                Te sunăm în cel mai scurt timp pentru confirmare. Pentru urgențe, sună la numărul din paranteză.
+                {WEB3FORMS_KEY
+                  ? 'Te sunăm pentru a confirma ora vizitei.'
+                  : 'Ai testat formularul. Pentru o programare, sună la cabinet.'}
               </p>
               <ClinicPhoneLinks className="mt-2 justify-center text-[15px] text-ink" />
             </div>
@@ -118,7 +121,7 @@ export default function Contact() {
                     {SERVICES.map(({ name }) => (
                       <option key={name}>{name}</option>
                     ))}
-                    <option>Nu știu încă — vreau o recomandare</option>
+                    <option>Aș dori o recomandare</option>
                   </select>
                 </label>
                 <label className="flex flex-col gap-1.5">
@@ -135,10 +138,12 @@ export default function Contact() {
                   disabled={sending}
                   className="mt-2 rounded-full bg-accent py-3.5 text-[16px] font-bold text-deep transition-colors hover:bg-accentsoft disabled:opacity-60"
                 >
-                  {sending ? 'Se trimite…' : 'Trimite cererea de programare'}
+                  {sending ? 'Se trimite…' : submitLabel}
                 </button>
                 <p className="text-center text-[12px] text-inksoft">
-                  Fără spam. Te contactăm o singură dată, pentru confirmare.
+                  {WEB3FORMS_KEY
+                    ? 'Te contactăm pentru a confirma ora vizitei.'
+                    : 'Formular demonstrativ. Programările se fac telefonic.'}
                 </p>
               </div>
             </form>

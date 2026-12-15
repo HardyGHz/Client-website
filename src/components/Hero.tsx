@@ -32,8 +32,8 @@ export default function Hero() {
         </motion.h1>
 
         <motion.p {...anim(0.28)} className="mt-6 max-w-xl text-[17px] leading-relaxed text-cream/75">
-          Dr. Szabó Andrea Ágnes tratează animalele din Chinteni și împrejurimi de peste 10 ani — de la cățelul
-          familiei până la aricii găsiți pe marginea drumului.
+          De peste 10 ani, dr. Szabó Andrea Ágnes îngrijește animalele din Chinteni și din împrejurimi.
+          La cabinet ajung atât animalele de companie, cât și cele sălbatice găsite rănite.
         </motion.p>
 
         <motion.div {...anim(0.4)} className="mt-9 flex flex-wrap items-center gap-4">

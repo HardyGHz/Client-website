@@ -24,17 +24,16 @@ export default function About() {
         <Reveal delay={0.1}>
           <p className="text-[13px] font-bold tracking-[0.28em] text-tealsoft uppercase">Despre cabinet</p>
           <h2 className="font-display mt-3 text-[34px] leading-[1.1] font-bold text-cream md:text-[44px]">
-            „Andrea" — așa încep majoritatea recenziilor.
+            Cabinetul Kronvet din Chinteni
           </h2>
           <div className="mt-6 flex flex-col gap-4 text-[16px] leading-relaxed text-cream/75">
             <p>
-              Dr. Szabó Andrea Ágnes conduce cabinetul Kronvet din Chinteni din 2015. Oamenii nu vin doar pentru
-              vaccinuri — vin pentru că aici animalul lor e tratat ca al ei.
+              Dr. Szabó Andrea Ágnes conduce cabinetul din 2015. Își tratează pacienții cu aceeași grijă pe care
+              o acordă propriilor animale.
             </p>
             <p>
-              În curtea cabinetului trăiesc animale salvate, iar după operații pacienții sunt „păziți" de Tigrișor,
-              motanul asistent. Nu e marketing — e pur și simplu felul în care arată un cabinet condus de cineva care
-              iubește ce face.
+              În curtea cabinetului trăiesc animale salvate. Tigrișor, motanul cabinetului, le ține uneori
+              companie pacienților după operații.
             </p>
           </div>
 
@@ -43,7 +42,7 @@ export default function About() {
               „O profesionistă și o mare iubitoare de animale. A salvat-o pe pisicuța noastră Scai!"
             </blockquote>
             <figcaption className="mt-2 text-[13px] font-semibold text-cream/50">
-              Ana Maria — recenzie Google, 5★
+              Ana Maria, recenzie de 5 stele pe Google
             </figcaption>
           </figure>
 
@@ -51,7 +50,7 @@ export default function About() {
             {[
               ['10+', 'ani în Chinteni'],
               ['89', 'recenzii Google'],
-              ['0', 'recenzii de 1–2 stele'],
+              ['0', 'recenzii de una sau două stele'],
             ].map(([n, label]) => (
               <div key={label}>
                 <dt className="sr-only">{label}</dt>

@@ -11,7 +11,7 @@ const ROW_A: Quote[] = [
   },
   {
     name: 'Edy',
-    text: 'Prețurile sunt corecte. Ba chiar foarte bune aș spune. Puteți să sunați oricând, chiar și când e închis — există și un număr de urgență.',
+    text: 'Prețurile sunt corecte. Ba chiar foarte bune aș spune.',
   },
   {
     name: 'Emanuela Ciupe',
@@ -30,7 +30,7 @@ const ROW_A: Quote[] = [
 const ROW_B: Quote[] = [
   {
     name: 'Ana Maria Statie',
-    text: 'Doamna veterinar este foarte drăguță și implicată — se vede cât de mult iubește animalele din câte animăluțe salvate găzduiește în curte.',
+    text: 'Doamna veterinar este foarte drăguță și implicată și se vede cât de mult iubește animalele din câte animăluțe salvate găzduiește în curte.',
   },
   {
     name: 'Anca Mic',
@@ -42,7 +42,7 @@ const ROW_B: Quote[] = [
   },
   {
     name: 'Campean Lucia',
-    text: 'Dr. Andrea Szabó — un medic dedicat și bun profesionist pentru prietenii noștri necuvântători! Recomand!',
+    text: 'Dr. Andrea Szabó, un medic dedicat și bun profesionist pentru prietenii noștri necuvântători! Recomand!',
   },
 ]
 
