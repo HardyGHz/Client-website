@@ -12,3 +12,7 @@
 ## 2026-12-10
 
 A korábbi nyilvános címet külön Vercel-projektben állítottuk vissza. A `kronvet` ág a `9ab9791` commitból indult, amelynek fájljai megegyeznek az eredetileg közzétett `cbb74ce` commit fájljaival. A közös repó `main` ága a fogászati demóé.
+
+## 2026-12-15
+
+A rendelő javítási listája alapján frissült a szolgáltatások köre, a két kattintható telefonszám és a rendelési idő megfogalmazása. A pontos időpontot telefonon egyeztetik, ezért fix órarend és automatikus nyitvatartás-jelzés helyett a hosszabbított, rugalmas rendelési idő szerepel az oldalon.

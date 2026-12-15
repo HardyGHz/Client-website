@@ -15,7 +15,7 @@ Built by [Novusolv](https://novusolv.com).
 
 - **PulseCanvas hero** — brand-colored ECG line with a periodic heartbeat, mouse parallax, static frame under `prefers-reduced-motion`
 - **Rescue gallery** — real photos from the clinic (hare, woodpecker, kestrel, hedgehogs), polaroid layout
-- **Live open/closed indicator** computed from the real schedule
+- **Extended, flexible hours** with confirmation by phone and a dedicated emergency number
 - **Testimonials marquee** — verbatim Google reviews
 - JSON-LD `VeterinaryCare` schema with aggregate rating, Romanian-language SEO meta
 

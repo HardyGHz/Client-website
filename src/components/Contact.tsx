@@ -2,20 +2,13 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Check, MapPin, Phone, Clock } from 'lucide-react'
 import Reveal from './Reveal'
-import { PHONE, PHONE_HREF, EMERGENCY, EMERGENCY_HREF } from './Navbar'
+import ClinicPhoneLinks from './ClinicPhoneLinks'
+import { SCHEDULE_LABEL } from '../lib/clinic'
+import { SERVICES } from '../lib/services'
 
 // Éles bekötés: Web3Forms access key ide (https://web3forms.com, ingyenes).
 // Amíg üres, a form demó-módban fut: csak a sikeres állapotot mutatja.
 const WEB3FORMS_KEY = ''
-
-const SERVICES = [
-  'Consultație',
-  'Vaccinare / deparazitare',
-  'Sterilizare',
-  'Chirurgie',
-  'Tratament / recontrol',
-  'Nu știu încă — vreau o recomandare',
-]
 
 export default function Contact() {
   const [name, setName] = useState('')
@@ -42,40 +35,33 @@ export default function Contact() {
 
   return (
     <section id="contact" className="bg-cream scroll-mt-20">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-4 pb-20 md:pb-28 lg:grid-cols-[1fr_420px]">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 pt-4 pb-20 md:pb-28 lg:grid-cols-[minmax(0,1fr)_420px]">
         <Reveal>
-          <p className="text-[13px] font-bold tracking-[0.28em] text-teal uppercase">Programare</p>
-          <h2 className="font-display mt-3 max-w-lg text-[34px] leading-[1.1] font-bold text-ink md:text-[44px]">
-            Spune-ne ce s-a întâmplat. Te sunăm noi.
+          <h2 className="font-display max-w-lg text-[34px] leading-[1.1] font-bold text-ink md:text-[44px]">
+            Programează o vizită
           </h2>
           <p className="mt-4 max-w-md text-[16px] leading-relaxed text-inksoft">
-            Lași numărul, te contactăm pentru confirmare și oră exactă. Dacă e urgent, nu completa formularul —{' '}
-            <a href={EMERGENCY_HREF} className="font-bold text-accent hover:text-accentsoft">
-              sună direct: {EMERGENCY}
-            </a>
-            .
+            Pentru urgențe, sună la numărul din paranteză.
           </p>
 
           <ul className="mt-9 flex flex-col gap-4 text-[15px] text-ink">
             <li className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal/10 text-teal">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal/10 text-teal">
                 <Phone size={16} />
               </span>
-              <a href={PHONE_HREF} className="font-bold hover:text-teal">
-                {PHONE}
-              </a>
+              <ClinicPhoneLinks />
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal/10 text-teal">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal/10 text-teal">
                 <MapPin size={16} />
               </span>
               Str. Veterinarului, Chinteni, jud. Cluj
             </li>
             <li className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal/10 text-teal">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal/10 text-teal">
                 <Clock size={16} />
               </span>
-              L–V 10:00–21:00 · S–D 14:30–17:00
+              {SCHEDULE_LABEL}
             </li>
           </ul>
         </Reveal>
@@ -90,14 +76,12 @@ export default function Contact() {
                 Mulțumim{firstName ? `, ${firstName}` : ''}!
               </p>
               <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-inksoft">
-                Te sunăm în cel mai scurt timp pentru confirmare. Dacă între timp devine urgent:{' '}
-                <a href={EMERGENCY_HREF} className="font-bold text-accent">
-                  {EMERGENCY}
-                </a>
+                Te sunăm în cel mai scurt timp pentru confirmare. Pentru urgențe, sună la numărul din paranteză.
               </p>
+              <ClinicPhoneLinks className="mt-2 justify-center text-[15px] text-ink" />
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="rounded-2xl bg-surface p-7 shadow-sm md:p-8">
+            <form onSubmit={onSubmit} className="rounded-2xl bg-surface p-5 shadow-sm sm:p-7 md:p-8">
               <div className="flex flex-col gap-4">
                 <label className="flex flex-col gap-1.5">
                   <span className="text-[13px] font-bold text-ink">Numele tău</span>
@@ -107,7 +91,7 @@ export default function Contact() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     autoComplete="name"
-                    className="rounded-lg border border-ink/15 bg-cream/50 px-4 py-3 text-[15px] text-ink outline-none focus:border-teal"
+                    className="w-full min-w-0 rounded-lg border border-ink/15 bg-cream/50 px-4 py-3 text-[15px] text-ink outline-none focus:border-teal"
                     placeholder="ex. Ioana Pop"
                   />
                 </label>
@@ -120,7 +104,7 @@ export default function Contact() {
                     name="phone"
                     required
                     autoComplete="tel"
-                    className="rounded-lg border border-ink/15 bg-cream/50 px-4 py-3 text-[15px] text-ink outline-none focus:border-teal"
+                    className="w-full min-w-0 rounded-lg border border-ink/15 bg-cream/50 px-4 py-3 text-[15px] text-ink outline-none focus:border-teal"
                     placeholder="07xx xxx xxx"
                   />
                 </label>
@@ -128,12 +112,13 @@ export default function Contact() {
                   <span className="text-[13px] font-bold text-ink">Cu ce te putem ajuta?</span>
                   <select
                     name="service"
-                    className="rounded-lg border border-ink/15 bg-cream/50 px-4 py-3 text-[15px] text-ink outline-none focus:border-teal"
-                    defaultValue={SERVICES[0]}
+                    className="w-full min-w-0 rounded-lg border border-ink/15 bg-cream/50 px-4 py-3 text-[15px] text-ink outline-none focus:border-teal"
+                    defaultValue={SERVICES[0].name}
                   >
-                    {SERVICES.map((s) => (
-                      <option key={s}>{s}</option>
+                    {SERVICES.map(({ name }) => (
+                      <option key={name}>{name}</option>
                     ))}
+                    <option>Nu știu încă — vreau o recomandare</option>
                   </select>
                 </label>
                 <label className="flex flex-col gap-1.5">
@@ -141,7 +126,7 @@ export default function Contact() {
                   <textarea
                     name="message"
                     rows={3}
-                    className="resize-none rounded-lg border border-ink/15 bg-cream/50 px-4 py-3 text-[15px] text-ink outline-none focus:border-teal"
+                    className="w-full min-w-0 resize-none rounded-lg border border-ink/15 bg-cream/50 px-4 py-3 text-[15px] text-ink outline-none focus:border-teal"
                     placeholder="ex. cățel de 2 ani, șchiopătează de ieri"
                   />
                 </label>

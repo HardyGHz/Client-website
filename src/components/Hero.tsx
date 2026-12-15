@@ -1,8 +1,8 @@
 import { Phone, Star, CalendarCheck } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import PulseCanvas from './PulseCanvas'
-import { PHONE, PHONE_HREF, EMERGENCY } from './Navbar'
-import { isOpenNow } from '../lib/hours'
+import ClinicPhoneLinks from './ClinicPhoneLinks'
+import { SCHEDULE_LABEL } from '../lib/clinic'
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 24 },
@@ -12,7 +12,6 @@ const fadeUp = (delay: number) => ({
 
 export default function Hero() {
   const reduce = useReducedMotion()
-  const open = isOpenNow()
   const anim = (delay: number) => (reduce ? {} : fadeUp(delay))
 
   return (
@@ -38,13 +37,10 @@ export default function Hero() {
         </motion.p>
 
         <motion.div {...anim(0.4)} className="mt-9 flex flex-wrap items-center gap-4">
-          <a
-            href={PHONE_HREF}
-            className="flex items-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-[16px] font-bold text-deep shadow-lg shadow-accent/25 transition-all hover:bg-accentsoft"
-          >
-            <Phone size={18} strokeWidth={2.4} />
-            Sună acum: {PHONE}
-          </a>
+          <div className="flex flex-wrap items-center gap-x-2.5 rounded-2xl bg-accent px-5 py-1.5 text-[16px] text-deep">
+            <Phone size={18} strokeWidth={2.4} aria-hidden />
+            <ClinicPhoneLinks />
+          </div>
           <a
             href="#contact"
             className="flex items-center gap-2.5 rounded-full border border-cream/25 px-7 py-3.5 text-[16px] font-semibold text-cream transition-colors hover:border-cream/60"
@@ -63,14 +59,7 @@ export default function Hero() {
             </span>
             4.9 din 89 de recenzii Google
           </span>
-          <span className="flex items-center gap-2">
-            <span
-              className={`h-2 w-2 rounded-full ${open ? 'animate-pulse-dot bg-green-400' : 'bg-cream/40'}`}
-              aria-hidden
-            />
-            {open ? 'Deschis acum' : `Închis acum · Urgențe: ${EMERGENCY}`}
-          </span>
-          <span>Program prelungit până la 21:00</span>
+          <a href="#program" className="font-semibold underline-offset-4 hover:underline">{SCHEDULE_LABEL}</a>
         </motion.div>
       </div>
 

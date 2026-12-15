@@ -1,6 +1,7 @@
-import { Star, ShieldCheck, Siren, CalendarClock } from 'lucide-react'
+import { Star, ShieldCheck, CalendarClock, Siren } from 'lucide-react'
 import Reveal from './Reveal'
-import { EMERGENCY, EMERGENCY_HREF } from './Navbar'
+import ClinicPhoneLinks from './ClinicPhoneLinks'
+import { SCHEDULE_LABEL } from '../lib/clinic'
 
 const ITEMS = [
   {
@@ -13,23 +14,18 @@ const ITEMS = [
     title: 'Peste 10 ani în Chinteni',
     text: 'Cabinet înregistrat CMV din 2015',
   },
-  {
-    icon: Siren,
-    title: 'Urgențe după program',
-    text: EMERGENCY,
-    href: EMERGENCY_HREF,
-  },
+  { icon: Siren, title: 'Cabinet și urgențe' },
   {
     icon: CalendarClock,
-    title: 'Program prelungit',
-    text: 'Luni – vineri până la 21:00',
+    title: SCHEDULE_LABEL,
+    text: 'Confirmă telefonic ora vizitei',
   },
 ]
 
 export default function TrustStrip() {
   return (
     <section className="bg-cream">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-7 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-5 gap-y-7 px-5 py-14 sm:grid-cols-2 xl:grid-cols-4">
         {ITEMS.map((item, i) => (
           <Reveal key={item.title} delay={i * 0.06}>
             <div className="flex items-start gap-3.5">
@@ -38,12 +34,10 @@ export default function TrustStrip() {
               </span>
               <div>
                 <p className="font-display text-[16px] font-bold text-ink">{item.title}</p>
-                {item.href ? (
-                  <a href={item.href} className="text-[14px] font-bold text-accent hover:text-accentsoft">
-                    {item.text}
-                  </a>
-                ) : (
+                {item.text ? (
                   <p className="text-[14px] text-inksoft">{item.text}</p>
+                ) : (
+                  <ClinicPhoneLinks className="text-[14px] text-ink" />
                 )}
               </div>
             </div>

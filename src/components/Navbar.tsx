@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, Phone, X } from 'lucide-react'
-
-export const PHONE = '0733 670 220'
-export const PHONE_HREF = 'tel:+40733670220'
-export const EMERGENCY = '0733 670 219'
-export const EMERGENCY_HREF = 'tel:+40733670219'
+import ClinicPhoneLinks from './ClinicPhoneLinks'
 
 const LINKS = [
   { href: '#servicii', label: 'Servicii' },
@@ -54,7 +50,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5">
         <Wordmark onDark />
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigație principală">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Navigație principală">
           {LINKS.map((l) => (
             <a
               key={l.href}
@@ -64,13 +60,10 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a
-            href={PHONE_HREF}
-            className="flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-[14px] font-bold text-deep transition-colors hover:bg-accentsoft"
-          >
-            <Phone size={15} strokeWidth={2.4} />
-            {PHONE}
-          </a>
+          <div className="flex shrink-0 items-center gap-2 rounded-full bg-accent px-4 text-[14px] text-deep">
+            <Phone size={15} strokeWidth={2.4} aria-hidden />
+            <ClinicPhoneLinks className="flex-nowrap" />
+          </div>
         </nav>
         <button
           type="button"
@@ -89,7 +82,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex h-dvh flex-col bg-deep px-6 py-5 lg:hidden"
+            className="fixed inset-0 z-50 flex h-dvh flex-col overflow-y-auto bg-deep px-6 py-5 lg:hidden"
           >
             <div className="flex items-center justify-between">
               <Wordmark onDark />
@@ -112,16 +105,12 @@ export default function Navbar() {
                 </motion.a>
               ))}
             </nav>
-            <motion.a
-              href={PHONE_HREF}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="mt-auto flex items-center justify-center gap-2 rounded-full bg-accent py-4 text-[17px] font-bold text-deep"
-            >
-              <Phone size={18} strokeWidth={2.4} />
-              Sună acum: {PHONE}
-            </motion.a>
+            <div className="mt-auto pt-6">
+              <div className="flex flex-wrap items-center justify-center gap-x-2 rounded-2xl bg-accent px-4 py-1 text-[16px] text-deep">
+                <Phone size={17} strokeWidth={2.4} aria-hidden />
+                <ClinicPhoneLinks className="justify-center" />
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

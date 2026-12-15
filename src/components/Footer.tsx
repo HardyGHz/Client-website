@@ -1,4 +1,5 @@
-import { PHONE, PHONE_HREF, EMERGENCY, EMERGENCY_HREF } from './Navbar'
+import ClinicPhoneLinks from './ClinicPhoneLinks'
+import { SCHEDULE_LABEL } from '../lib/clinic'
 
 export default function Footer() {
   return (
@@ -22,13 +23,8 @@ export default function Footer() {
 
           <div className="flex flex-col gap-2 text-[14px] text-cream/70">
             <span className="text-[12px] font-bold tracking-[0.2em] text-cream/40 uppercase">Contact</span>
-            <a href={PHONE_HREF} className="font-semibold text-cream hover:text-accentsoft">
-              Cabinet: {PHONE}
-            </a>
-            <a href={EMERGENCY_HREF} className="font-semibold text-cream hover:text-accentsoft">
-              Urgențe: {EMERGENCY}
-            </a>
-            <span>L–V 10:00–21:00 · S–D 14:30–17:00</span>
+            <ClinicPhoneLinks className="text-cream" />
+            <a href="#program" className="underline-offset-4 hover:underline">{SCHEDULE_LABEL}</a>
           </div>
 
           <div className="flex flex-col gap-2 text-[14px] text-cream/70">

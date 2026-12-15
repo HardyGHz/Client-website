@@ -1,0 +1,5 @@
+export const CLINIC_PHONE = '0733670220'
+export const CLINIC_PHONE_HREF = 'tel:+40733670220'
+export const EMERGENCY_PHONE = '0733670219'
+export const EMERGENCY_PHONE_HREF = 'tel:+40733670219'
+export const SCHEDULE_LABEL = 'Program prelungit și flexibil'
