@@ -121,7 +121,6 @@ export default function Contact() {
                     {SERVICES.map(({ name }) => (
                       <option key={name}>{name}</option>
                     ))}
-                    <option>Aș dori o recomandare</option>
                   </select>
                 </label>
                 <label className="flex flex-col gap-1.5">
