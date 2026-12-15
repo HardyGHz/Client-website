@@ -32,7 +32,6 @@ export default function Contact() {
   }
 
   const firstName = name.trim().split(' ')[0] || ''
-  const submitLabel = WEB3FORMS_KEY ? 'Trimite cererea de programare' : 'Testează formularul'
 
   return (
     <section id="contact" className="bg-cream scroll-mt-20">
@@ -79,7 +78,7 @@ export default function Contact() {
               <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-inksoft">
                 {WEB3FORMS_KEY
                   ? 'Te sunăm pentru a confirma ora vizitei.'
-                  : 'Ai testat formularul. Pentru o programare, sună la cabinet.'}
+                  : 'Pentru o programare, sună la cabinet.'}
               </p>
               <ClinicPhoneLinks className="mt-2 justify-center text-[15px] text-ink" />
             </div>
@@ -137,13 +136,13 @@ export default function Contact() {
                   disabled={sending}
                   className="mt-2 rounded-full bg-accent py-3.5 text-[16px] font-bold text-deep transition-colors hover:bg-accentsoft disabled:opacity-60"
                 >
-                  {sending ? 'Se trimite…' : submitLabel}
+                  {sending ? 'Se trimite…' : 'Trimite'}
                 </button>
-                <p className="text-center text-[12px] text-inksoft">
-                  {WEB3FORMS_KEY
-                    ? 'Te contactăm pentru a confirma ora vizitei.'
-                    : 'Formular demonstrativ. Programările se fac telefonic.'}
-                </p>
+                {WEB3FORMS_KEY && (
+                  <p className="text-center text-[12px] text-inksoft">
+                    Te contactăm pentru a confirma ora vizitei.
+                  </p>
+                )}
               </div>
             </form>
           )}
