@@ -35,6 +35,14 @@ body {
 }
 ::selection { background-color: var(--color-accent); color: var(--color-cream); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+/* Show the 266px cross in the original 480px logo, above the lettering. */
+.clinic-logo-mark {
+  display: block;
+  flex-shrink: 0;
+  background: url('/images/logo.png') no-repeat 48.6% 27.1% / calc(48000% / 266) auto;
+}
+
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--color-cream); }
 ::-webkit-scrollbar-thumb {

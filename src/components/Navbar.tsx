@@ -15,7 +15,7 @@ const LINKS = [
 function Wordmark({ onDark }: { onDark: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-2.5" aria-label="Kronvet, începutul paginii">
-      <img src="/images/logo-mark.png" alt="" className="h-9 w-9 object-contain" />
+      <span className="clinic-logo-mark h-10 w-10" aria-hidden />
       <span className="font-display text-[22px] font-bold tracking-tight">
         <span className={onDark ? 'text-cream' : 'text-teal'}>kron</span>
         <span className="text-accent">vet</span>
